@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love 3D Ultimate</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400&family=Playfair+Display:wght@400;600&display=swap');
+
+body {
+  margin:0;
+  overflow:hidden;
+  font-family:'Poppins',sans-serif;
+  background:black;
+  color:white;
+}
+
+canvas {
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:-1;
+}
+
+.page {
+  display:none;
+  width:100vw;
+  height:100vh;
+}
+
+.active {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+}
+
+button {
+  padding:12px 25px;
+  border-radius:20px;
+  border:none;
+  background:linear-gradient(45deg,pink,hotpink);
+  color:white;
+  cursor:pointer;
+  box-shadow:0 0 20px pink;
+}
+
+/* SLIDER */
+.slider {
+  position:relative;
+  width:280px;
+  height:380px;
+  border-radius:25px;
+  overflow:hidden;
+  box-shadow:0 0 30px rgba(255,105,180,0.6);
+  transition:0.5s;
+}
+
+.slider img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:opacity 0.5s ease;
+}
+
+.slider:hover {
+  transform:scale(1.05);
+  box-shadow:0 0 50px hotpink;
+}
+
+.controls {
+  position:absolute;
+  bottom:10px;
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  padding:0 10px;
+}
+
+.controls button {
+  background:rgba(0,0,0,0.5);
+  border:none;
+  color:white;
+  font-size:18px;
+  padding:8px 12px;
+  border-radius:50%;
+}
+
+/* TEXT BOX */
+.text-book {
+  width:320px;
+  height:420px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  border-radius:25px;
+  padding:25px;
+  box-shadow:0 0 30px rgba(255,105,180,0.4);
+  display:flex;
+  flex-direction:column;
+  overflow-y:auto;
+}
+
+.text-book p {
+  font-family:'Playfair Display', serif;
+  font-size:15px;
+  line-height:1.8;
+  color:#ffe4ec;
+  text-align:justify;
+}
+
+/* HEART */
+.heart-container {
+  position:relative;
+  width:300px;
+  height:300px;
+  transform-style:preserve-3d;
+  animation:rotate 10s infinite linear;
+}
+
+@keyframes rotate {
+  from{transform:rotateY(0)}
+  to{transform:rotateY(360deg)}
+}
+
+.heart-container img {
+  position:absolute;
+  width:80px;
+  height:80px;
+  border-radius:15px;
+  object-fit:cover;
+  box-shadow:0 0 15px pink;
+}
+
+.img1 { top:0; left:110px; }
+.img2 { top:40px; left:50px; }
+.img3 { top:40px; left:170px; }
+.img4 { top:100px; left:20px; }
+.img5 { top:100px; left:200px; }
+.img6 { top:170px; left:70px; }
+.img7 { top:170px; left:150px; }
+.img8 { top:230px; left:110px; }
+
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<!-- PAGE 1 -->
+<div id="p1" class="page active">
+  <h1>❤️ Hai Sayangku SINTIYA❤️</h1>
+  <button onclick="next(2)">Mulai</button>
+</div>
+
+<!-- PAGE 2 SLIDER -->
+<div id="p2" class="page">
+  <h2>📸 CUTE banget ga sih wkwkw</h2>
+
+  <div class="slider">
+    <img id="slideImg" src="foto1.jpeg">
+    <div class="controls">
+      <button onclick="prevFoto()">❮</button>
+      <button onclick="nextFoto()">❯</button>
+    </div>
+  </div>
+
+  <br>
+  <button onclick="next(3)">Lanjut</button>
+</div>
+
+<!-- PAGE 3 TEXT -->
+<div id="p3" class="page">
+  <h2>💌 Pesan Untukmu</h2>
+
+  <div class="text-book">
+    <h3 style="text-align:center; color:pink;">Untukmu 💖</h3>
+    <p>
+     merelekanmu bukan bagian dari rencanaku,
+      dan aku ngejauh bukan berarti aku ga sayang lagi,
+       tapi karna aku akhirnya ngerti bahwa cinta yang sejati
+        tidak selalu harus memiliki, ada kalanya cinta 
+        justru mengajar kan kita untuk melepaskan dengan 
+        lembut, seperti angin yang membiarkan bunga tetap
+         tumbuh tanpa harus mengenggam nya, aku pernah 
+         berharap selamanya, tapi waktu pelan pelan
+          mengajarkan bahwa ga semua yang indah di takdir
+           kan untuk tinggal,aku masi ingat cara mu trtwa,
+            sorot matamu, dan setiap detik yang
+             terasa begtu hangat, tapi sekarang aku
+              belajar mencintai mu dari jauh, bukan lagi 
+              dengan genggaman melainkan dengan doa yang ku
+               panjatkan diam diam setiap malam aku ga lagi 
+               menunggu tapi aku juga ga prnh bener
+                bener lupa karna bagaimana pun melupakan 
+                seseorang yang pernah menjadi semesta dalam 
+                dada, merelakan mu itu ada puisi yang ku
+                 tulis dengan air mata keikhlasan, dia ga
+                  sembunyi tapi terasa dalam hembusan napas,
+                   aku belajar bahwa cinta bukan tentang 
+                   siapa yang paling lama bertahan, tapi 
+                   tentang siapa yang paling tulus memberi
+                    kebahagiaan meski bukan untuk dirinya
+                     sendiri, jadi biarkan kamu melangkah
+                      ke arah yang membuat kmu bahagia, aku 
+                      akan tetap disni ga lagi mengenggam hanya menatap dari kejauhan sambil tersenyum karna sekarang aku tau mencintai mu ga harus selalu satu kadang mencintaimu berarti berani berkata "pergilah dengan tenang" sambil berharap langit yang sama tetap menjaga kita, meski ga lagi saling menatap.
+    </p>
+  </div>
+
+  <br>
+  <button onclick="next(4)">Lanjut</button>
+</div>
+
+<!-- PAGE 4 -->
+<div id="p4" class="page">
+  <h2>❤️ I Love You ❤️</h2>
+  <div class="heart-container">
+    <img src="foto1.jpeg" class="img1">
+    <img src="foto2.jpeg" class="img2">
+    <img src="foto3.jpeg" class="img3">
+    <img src="foto4.jpeg" class="img4">
+    <img src="foto5.jpeg" class="img5">
+    <img src="foto6.jpeg" class="img6">
+    <img src="foto7.jpeg" class="img7">
+    <img src="foto8.jpeg" class="img8">
+  </div>
+</div>
+
+<audio id="bgm" loop>
+  <source src="LANY - XXL (Official Lyric Video).mp3" type="audio/mp3">
+</audio>
+
+<script>
+function next(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('p'+n).classList.add('active');
+
+  // 🎵 TAMBAHAN MUSIK PLAY
+  let music = document.getElementById("bgm");
+  music.play();
+}
+
+/* SLIDER */
+let fotos=["foto1.jpeg","foto2.jpeg","foto3.jpeg","foto4.jpeg"];
+let i=0;
+
+function nextFoto(){
+  i=(i+1)%fotos.length;
+  document.getElementById("slideImg").style.opacity=0;
+  setTimeout(()=>{
+    document.getElementById("slideImg").src=fotos[i];
+    document.getElementById("slideImg").style.opacity=1;
+  },200);
+}
+
+function prevFoto(){
+  i=(i-1+fotos.length)%fotos.length;
+  document.getElementById("slideImg").style.opacity=0;
+  setTimeout(()=>{
+    document.getElementById("slideImg").src=fotos[i];
+    document.getElementById("slideImg").style.opacity=1;
+  },200);
+}
+
+/* MATRIX LOVE */
+const canvas=document.getElementById("matrix");
+const ctx=canvas.getContext("2d");
+
+canvas.height=window.innerHeight;
+canvas.width=window.innerWidth;
+
+const letters="❤❤❤❤";
+const fontSize=14;
+const columns=canvas.width/fontSize;
+const drops=[];
+
+for(let x=0;x<columns;x++) drops[x]=1;
+
+function draw(){
+ ctx.fillStyle="rgba(0,0,0,0.05)";
+ ctx.fillRect(0,0,canvas.width,canvas.height);
+
+ ctx.fillStyle="pink";
+ ctx.font=fontSize+"px monospace";
+
+ for(let i=0;i<drops.length;i++){
+  const text=letters[Math.floor(Math.random()*letters.length)];
+  ctx.fillText(text,i*fontSize,drops[i]*fontSize);
+
+  if(drops[i]*fontSize>canvas.height && Math.random()>0.975)
+    drops[i]=0;
+
+  drops[i]++;
+ }
+}
+
+setInterval(draw,33);
+</script>
+
+</body>
+</html>
